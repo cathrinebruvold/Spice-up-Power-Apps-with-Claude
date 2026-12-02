@@ -4,35 +4,35 @@
   "parameters": {
     "$authentication": { "defaultValue": {}, "type": "SecureObject" },
     "$connections": { "defaultValue": {}, "type": "Object" },
-    "Orders site URL (cb_OrdersSiteUrl)": {
+    "Orders site URL (abc_OrdersSiteUrl)": {
       "defaultValue": "",
       "type": "String",
-      "metadata": { "schemaName": "cb_OrdersSiteUrl", "description": "SharePoint site that holds the Orders list" }
+      "metadata": { "schemaName": "abc_OrdersSiteUrl", "description": "SharePoint site that holds the Orders list" }
     },
-    "Orders list ID (cb_OrdersListId)": {
+    "Orders list ID (abc_OrdersListId)": {
       "defaultValue": "",
       "type": "String",
-      "metadata": { "schemaName": "cb_OrdersListId", "description": "ID of the Orders list" }
+      "metadata": { "schemaName": "abc_OrdersListId", "description": "ID of the Orders list" }
     },
-    "Summary team ID (cb_SummaryTeamId)": {
+    "Summary team ID (abc_SummaryTeamId)": {
       "defaultValue": "",
       "type": "String",
-      "metadata": { "schemaName": "cb_SummaryTeamId", "description": "Team that receives the daily summary" }
+      "metadata": { "schemaName": "abc_SummaryTeamId", "description": "Team that receives the daily summary" }
     },
-    "Summary channel ID (cb_SummaryChannelId)": {
+    "Summary channel ID (abc_SummaryChannelId)": {
       "defaultValue": "",
       "type": "String",
-      "metadata": { "schemaName": "cb_SummaryChannelId", "description": "Channel that receives the daily summary" }
+      "metadata": { "schemaName": "abc_SummaryChannelId", "description": "Channel that receives the daily summary" }
     },
-    "Alert team ID (cb_AlertTeamId)": {
+    "Alert team ID (abc_AlertTeamId)": {
       "defaultValue": "",
       "type": "String",
-      "metadata": { "schemaName": "cb_AlertTeamId", "description": "Team that receives failure alerts" }
+      "metadata": { "schemaName": "abc_AlertTeamId", "description": "Team that receives failure alerts" }
     },
-    "Alert channel ID (cb_AlertChannelId)": {
+    "Alert channel ID (abc_AlertChannelId)": {
       "defaultValue": "",
       "type": "String",
-      "metadata": { "schemaName": "cb_AlertChannelId", "description": "Channel that receives failure alerts" }
+      "metadata": { "schemaName": "abc_AlertChannelId", "description": "Channel that receives failure alerts" }
     }
   },
   "triggers": {
@@ -66,8 +66,8 @@
               "connectionName": "shared_sharepointonline"
             },
             "parameters": {
-              "dataset": "@parameters('Orders site URL (cb_OrdersSiteUrl)')",
-              "table": "@parameters('Orders list ID (cb_OrdersListId)')",
+              "dataset": "@parameters('Orders site URL (abc_OrdersSiteUrl)')",
+              "table": "@parameters('Orders list ID (abc_OrdersListId)')",
               "$filter": "Status eq 'Open'",
               "$top": 5000
             }
@@ -94,8 +94,8 @@
             "parameters": {
               "poster": "Flow bot",
               "location": "Channel",
-              "body/recipient/groupId": "@parameters('Summary team ID (cb_SummaryTeamId)')",
-              "body/recipient/channelId": "@parameters('Summary channel ID (cb_SummaryChannelId)')",
+              "body/recipient/groupId": "@parameters('Summary team ID (abc_SummaryTeamId)')",
+              "body/recipient/channelId": "@parameters('Summary channel ID (abc_SummaryChannelId)')",
               "body/messageBody": "<p><b>Open orders @{convertFromUtc(utcNow(), 'W. Europe Standard Time', 'dd.MM.yyyy')}: @{length(body('Format_order_lines'))}</b></p><p>@{join(body('Format_order_lines'), '<br>')}</p>"
             }
           }
@@ -132,8 +132,8 @@
             "parameters": {
               "poster": "Flow bot",
               "location": "Channel",
-              "body/recipient/groupId": "@parameters('Alert team ID (cb_AlertTeamId)')",
-              "body/recipient/channelId": "@parameters('Alert channel ID (cb_AlertChannelId)')",
+              "body/recipient/groupId": "@parameters('Alert team ID (abc_AlertTeamId)')",
+              "body/recipient/channelId": "@parameters('Alert channel ID (abc_AlertChannelId)')",
               "body/messageBody": "<p><b>@{workflow()?['tags']?['flowDisplayName']} failed</b></p><p>Action: @{first(body('Get_failed_actions'))?['name']}<br>Error: @{coalesce(first(body('Get_failed_actions'))?['error']?['message'], first(body('Get_failed_actions'))?['outputs']?['body']?['error']?['message'], 'See the run for details')}</p><p><a href=\"@{outputs('Build_run_link')}\">Open the failed run</a></p>"
             }
           }

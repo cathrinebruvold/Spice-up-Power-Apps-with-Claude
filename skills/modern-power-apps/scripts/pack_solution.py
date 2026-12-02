@@ -3,9 +3,9 @@
 
 usage:
   pack_solution.py <app.msapp> <out dir> --solution ExpenseTracker --solution-name "Expense Tracker"
-                   --publisher Contoso --publisher-name "Contoso" --prefix cb [--option-prefix 12143]
+                   --publisher Contoso --publisher-name "Contoso" --prefix abc [--option-prefix 10000]
                    [--app-name "Expense tracker"] [--description "..."] [--brand "#1F5FAD"] [--icon icon.png]
-                   [--version 1.0.0.1] [--logical cb_expensetracker_1a2b3]
+                   [--version 1.0.0.1] [--logical abc_expensetracker_1a2b3]
 
 Writes <out dir>/<Solution>_<version with underscores>.zip with the same layout as a solution exported from
 make.powerapps.com: [Content_Types].xml, solution.xml, customizations.xml,

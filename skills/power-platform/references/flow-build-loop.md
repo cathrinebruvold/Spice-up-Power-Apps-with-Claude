@@ -19,7 +19,7 @@ Read `flow-standards.md` first. Keep a short change log for the report.
   only target, build the flow Stopped, skip testing and say so.
 - Note the environment's Dataverse URL (instance URL).
 - Check that every connector the flow needs is allowed by the environment's DLP
-  and advanced connector policies (ask Cath if you cannot see them). A blocked
+  and advanced connector policies (ask the user if you cannot see them). A blocked
   connector fails at save time with status 442, not at validation.
 
 ### 2. Ask once, only for what is missing
@@ -49,7 +49,7 @@ The flow references environment variables, so they must exist first.
 5. Ask for dev values you cannot look up (`resolve_entity` finds team and
    channel IDs).
 
-If this fails, give Cath a table of the variables to create (display name,
+If this fails, give the user a table of the variables to create (display name,
 schema name, type, dev value) and wait.
 
 ### 5. Generate, lint, validate, create
@@ -76,7 +76,7 @@ an external system needs a yes first.
   `wait: true`.
 - Recurrence: `publish_flow`, then `run_flow`.
 - Automated triggers: `get_past_trigger_inputs` + `resubmit_run` if there are
-  earlier runs; otherwise ask Cath to create the event, or with her OK create
+  earlier runs; otherwise ask the user to create the event, or with their OK create
   a test item with `invoke_operation`, then watch `get_run_history`.
 - Stopped flows reject runs (`WorkflowTriggerIsNotEnabled`): `publish_flow`
   first.
@@ -95,24 +95,24 @@ Sort the cause before changing anything:
 
 Stop after 3 rounds without a clean run and report what was tried.
 
-Optional failure-path test, with Cath's OK: add a Compose
+Optional failure-path test, with the user's OK: add a Compose
 `Force a test failure` with `@int('not a number')` as the first action in Try,
 run, confirm the alert arrived with action, error and a working run link,
 remove it, run again.
 
-Scheduled and automated flows go back to Stopped after testing unless Cath
+Scheduled and automated flows go back to Stopped after testing unless the user
 wants them on.
 
 ### 7. Report
 Flow name, ID, environment, solution, state; variables created or reused;
 lint / validate / preflight results and any warning kept on purpose; each test
-run and what changed; what is left for Cath (sharing connections, deployment
+run and what changed; what is left for the user (sharing connections, deployment
 settings for test and prod, run-only users).
 
 ## Review an existing flow
 
 1. **Collect**: `list_flows` / `set_current_flow`, `get_flow` saved to a file
-   (customer flow: run `customer-safe` first and work in the `.safe` copy),
+   (customer flow: remove customer data before you share it),
    `get_run_history` (last 20: failure rate, duration), `diagnose_run` on the
    latest failure. No runs: say so, don't guess. Lint the file.
 2. **Judge what the linter cannot**: logic that doesn't match the name; loops
@@ -124,7 +124,7 @@ settings for test and prod, run-only users).
 3. **Scorecard**: one row each for runs reliably, error handling,
    performance, ALM and config, security, readability, rated Good / Needs
    work / Broken with one line of evidence. Then the top 5 fixes in order.
-   Ask which to apply unless Cath already said fix everything.
+   Ask which to apply unless the user already said fix everything.
 4. **Fix safely**: change the file and lint after every change. Renaming an
    action means updating every expression that refers to it in the same change
    (`reference-missing` confirms). When wrapping in Try/Catch/Finally, keep
@@ -133,4 +133,4 @@ settings for test and prod, run-only users).
    `update_flow`; `preview_update` or `dryRun: true` first, and
    `list_backups` / `restore_backup` to undo. Never edit a managed flow.
 5. **Prove it**: test as above in dev or test; in Production list the checks
-   for Cath instead. Finish with the before and after scorecard.
+   for the user instead. Finish with the before and after scorecard.

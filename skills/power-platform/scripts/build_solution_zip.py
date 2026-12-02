@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds one unmanaged solution zip that Cath imports in make.powerapps.com: tables, cloud flows, connection
+"""Builds one unmanaged solution zip that the user imports in make.powerapps.com: tables, cloud flows, connection
 references, environment variables and (optionally) the canvas app packed by modern-power-apps. Nothing to run
-on her side: she imports the zip, picks the connections in the wizard and fills in the environment variables.
+on their side: they import the zip, picks the connections in the wizard and fills in the environment variables.
 
 usage: build_solution_zip.py <solution.json> <out.zip>
 
@@ -9,23 +9,23 @@ solution.json (paths relative to the json file):
 {
   "solution":  {"uniqueName": "InventoryManager", "displayName": "Inventory Manager", "version": "1.0.0.1",
                 "description": "..."},
-  "publisher": {"uniqueName": "cb", "displayName": "CB", "prefix": "cb", "optionPrefix": 12143},
+  "publisher": {"uniqueName": "abc", "displayName": "ABC", "prefix": "abc", "optionPrefix": 10000},
   "appZip": "build/InventoryManager_app.zip",          optional: zip from modern-power-apps pack_solution.py
   "tables": [{
-      "logical": "cb_cleanuplog", "label": "Cleanup log", "plural": "Cleanup logs", "description": "...",
-      "primaryName": {"logical": "cb_name", "label": "Name", "maxLength": 200},
+      "logical": "abc_cleanuplog", "label": "Cleanup log", "plural": "Cleanup logs", "description": "...",
+      "primaryName": {"logical": "abc_name", "label": "Name", "maxLength": 200},
       "columns": [
-        {"logical": "cb_resourceid", "label": "Resource ID", "type": "text", "maxLength": 100},
-        {"logical": "cb_reason", "label": "Reason", "type": "memo", "maxLength": 4000},
-        {"logical": "cb_duedate", "label": "Due date", "type": "date"},             date only
-        {"logical": "cb_startedon", "label": "Started on", "type": "datetime"},     date and time (user local)
-        {"logical": "cb_result", "label": "Result", "type": "choice",
-         "options": [[121430000, "Succeeded"], [121430001, "Failed"]]}],
-      "required": ["cb_resourceid"]}],                  optional: columns that are business required
+        {"logical": "abc_resourceid", "label": "Resource ID", "type": "text", "maxLength": 100},
+        {"logical": "abc_reason", "label": "Reason", "type": "memo", "maxLength": 4000},
+        {"logical": "abc_duedate", "label": "Due date", "type": "date"},             date only
+        {"logical": "abc_startedon", "label": "Started on", "type": "datetime"},     date and time (user local)
+        {"logical": "abc_result", "label": "Result", "type": "choice",
+         "options": [[100000000, "Succeeded"], [100000001, "Failed"]]}],
+      "required": ["abc_resourceid"]}],                  optional: columns that are business required
   "flows": [{"id": "<fixed guid>", "name": "Inventory - Query resources", "definition": "flows/x.json"}],
-  "connectionReferences": [{"logicalName": "cb_InventoryDataverse", "displayName": "Inventory - Dataverse",
+  "connectionReferences": [{"logicalName": "abc_InventoryDataverse", "displayName": "Inventory - Dataverse",
                             "connector": "shared_commondataserviceforapps"}],
-  "environmentVariables": [{"schemaName": "cb_InventoryAlertEmail", "displayName": "Inventory alert email",
+  "environmentVariables": [{"schemaName": "abc_InventoryAlertEmail", "displayName": "Inventory alert email",
                             "description": "...", "type": "String"}],
   "flowsOn": true
 }

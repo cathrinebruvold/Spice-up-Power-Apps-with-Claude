@@ -1,14 +1,14 @@
 # One solution zip to import
 
-How `scripts/build_solution_zip.py` builds the zip Cath imports in make.powerapps.com, what it can hold, and how to add what it can't hold yet.
+How `scripts/build_solution_zip.py` builds the zip the user imports in make.powerapps.com, what it can hold, and how to add what it can't hold yet.
 
 ## Why a zip
 
-Cath wants to start a project without running anything in a terminal or VS Code. A solution zip is the one artefact the maker portal takes as it is: Solutions > Import solution. The import wizard asks for a connection for each connection reference and a value for each environment variable. After that, the only manual steps are the ones the platform can't do from a file: add the flows and tables as data sources in Studio, run App checker, share the app.
+the user wants to start a project without running anything in a terminal or VS Code. A solution zip is the one artefact the maker portal takes as it is: Solutions > Import solution. The import wizard asks for a connection for each connection reference and a value for each environment variable. After that, the only manual steps are the ones the platform can't do from a file: add the flows and tables as data sources in Studio, run App checker, share the app.
 
 ## What's tested
 
-Imported successfully on 24 November 2026 (InventoryManager 1.0.0.2, publisher `cb`):
+Imported successfully on 24 November 2026 (a test app, InventoryManager 1.0.0.2):
 
 | Component | How it's written |
 |---|---|
@@ -38,7 +38,7 @@ When a project needs one of these, say so before building. Offer to add it in th
 
 - **Flows arrive switched on**, so a connection reference without a connection fails the import. In the wizard, pick a connection for every one.
 - **The publisher** in the zip must have the same unique name and prefix as the one already in the environment, or the import creates a second publisher.
-- **Choice values** must start with the publisher's option value prefix (prefix 12143 gives 121430000, 121430001, ...). The script checks this.
+- **Choice values** must start with the publisher's option value prefix (prefix 10000 gives 100000000, 100000001, ...). The script checks this.
 - **Versions**: bump the version in `solution.json` for every import to the same environment.
 - **Flow IDs** stay fixed between versions (a GUID per flow in `solution.json`), so an import updates the flow instead of making a copy.
 

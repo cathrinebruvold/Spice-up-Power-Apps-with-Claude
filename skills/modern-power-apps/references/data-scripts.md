@@ -2,8 +2,8 @@
 
 Only when chosen in step 0. One PowerShell script per build, named after the solution
 (`Create-<SolutionUniqueName>-Lists.ps1` or `-Tables.ps1`), with parameters at the top (site or
-environment URL, names) and a comment above each section so Cath can follow and rerun it. The
-names in the script are the names the YAML uses. Put it in the project folder (`~/Projects/<Customer|Work|Private>/<project>/data/`).
+environment URL, names) and a comment above each section so the user can follow and rerun it. The
+names in the script are the names the YAML uses. Put it in the project folder (`<project>/data/`).
 
 Both kinds:
 - **Rerunnable**: check before creating (`Get-PnPList`/`Get-PnPField`, or a GET on the Dataverse definition) and skip what already exists, so a run that stopped halfway can simply be run again.

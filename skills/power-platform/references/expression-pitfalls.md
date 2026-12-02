@@ -68,7 +68,7 @@ A string value that starts with `@` is a whole expression and keeps its type
 
 - Results are in `outputs('List_rows')?['body/value']`.
 - Choice columns hold integers. Read the label with
-  `item()?['cb_status@OData.Community.Display.V1.FormattedValue']`.
+  `item()?['abc_status@OData.Community.Display.V1.FormattedValue']`.
 - Lookup values are set as `<entity set name>(<guid>)`, for example
   `accounts(00000000-0000-0000-0000-000000000000)`. Use the plural entity
   set name and take the parameter key from `get_operation_details` (do not

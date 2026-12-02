@@ -1,55 +1,53 @@
 ---
 name: "power-platform"
-description: "Shapes and ships Power Platform solutions: publisher and prefix, Dataverse tables, columns, choices and relationships, model-driven apps and custom page registration, Power Automate cloud flows, environment variables and connection references, and solution packaging and import with pac. Use whenever Cath designs a data model, plans what goes in a solution, writes or fixes a flow or flow JSON, sets up a model-driven app, sitemap or command bar, or exports, packs, versions or imports a solution, and whenever she builds, lints, tests or reviews a flow, including in VS Code with Microsoft's power-automate plugin (use this instead of its build-flow or create-flow), even if she only says \"what tables do I need\", \"make a flow that...\" or \"the import fails\". Not for building or editing canvas app or custom page screens (use modern-power-apps), and not for Copilot Studio agents or tenant governance."
+description: "Shapes and ships Power Platform solutions: publisher and prefix, Dataverse tables, columns, choices and relationships, model-driven apps and custom page registration, Power Automate cloud flows, environment variables and connection references, and solution packaging and import with pac. Use whenever the user designs a data model, plans what goes in a solution, writes or fixes a flow or flow JSON, sets up a model-driven app, sitemap or command bar, or exports, packs, versions or imports a solution, and whenever they build, lint, test or review a flow, including in VS Code with Microsoft's power-automate plugin (use this instead of its build-flow or create-flow), even if they only say \"what tables do I need\", \"make a flow that...\" or \"the import fails\". Not for building or editing canvas app or custom page screens (use modern-power-apps), and not for Copilot Studio agents or tenant governance."
 ---
 
 # Power Platform solutions
 
-Cath is an experienced Power Platform architect and MVP. Treat her as the senior person in the
+Assume the user knows Power Platform well. Treat them as the senior person in the
 room: propose a concrete structure, flag trade-offs and what must be done in the maker portal, and
 skip the basics.
 
 Works with:
-- `customer-safe`: before reading any client export, unpacked solution or flow JSON, run the scan and work only in the `.safe` copy.
-- `dev-project-folders`: unpacked solutions, flow definitions and scripts live in `~/Projects/<Customer|Work|Private>/<project>/`. For a new project it asks which of the three.
 - `modern-power-apps`: owns every canvas app and custom page screen (YAML, .msapp, packing an app). When a request covers both the solution and its screens, ask one combined round of questions, not two.
 
 ## How to work
 
 1. **Understand the solution shape**: which tables, apps (model-driven, canvas, custom pages), flows and environments. Ask only what the request leaves open.
-2. **Publisher and prefix: always ask.** Never assume one, not even `cb`. Client work uses the client's publisher; Cath's own demos usually use `cb` (see `references/demo-solution.md`), but she says so. Ask whether the publisher already exists, and for a new one the choice value prefix (5 digits).
+2. **Publisher and prefix: always ask.** Never assume one. Client work uses the client's publisher. Ask whether the publisher already exists, and for a new one the choice value prefix (5 digits).
 3. **Propose before generating**: table schema (columns, types, choices, relationships), flow trigger and steps, MDA navigation. Confirm, then produce the artefacts.
 4. **Generate**: for a new project, one solution zip to import (see *One zip to import*); for changes to an existing solution, solution XML snippets, flow JSON or an action-by-action description, sitemap and form changes.
-5. **Say what needs the portal**: be explicit about what Cath must do in make.powerapps.com, the Power Automate designer or the admin centre (list below).
+5. **Say what needs the portal**: be explicit about what the user must do in make.powerapps.com, the Power Automate designer or the admin centre (list below).
 6. **Close with ALM**: which solution it goes in, the version bump, and the export or import command.
 
 ## Language and naming
 
-English for table and column names and display names, choice values, app and screen names and anything in code, even for Norwegian clients. Labels shown to end users can be in the client's language.
+English for table and column names and display names, choice values, app and screen names and anything in code, even when the client works in another language. Labels shown to end users can be in the client's language.
 
 | Component | Pattern | Example |
 |---|---|---|
-| Table (logical) | `<prefix>_tablename` | `cb_session` |
-| Column (logical) | `<prefix>_columnname` | `cb_sessiontitle` |
-| Canvas app / custom page | `<prefix>_appname_xxxxx` (generated) | `cb_conferencelandingpage_b62ec` |
+| Table (logical) | `<prefix>_tablename` | `abc_session` |
+| Column (logical) | `<prefix>_columnname` | `abc_sessiontitle` |
+| Canvas app / custom page | `<prefix>_appname_xxxxx` (generated) | `abc_conferencelandingpage_b62ec` |
 | Cloud flow | Display name in title case, verb first | `PDF - Convert file to Base64` |
-| Model-driven app | `<prefix>_AppName` | `cb_ConferenceApp` |
-| Web resource | `<prefix>_path/filename.ext` | `cb_entityicon/svg/ring.svg` |
-| Environment variable | `<prefix>_AreaName` | `cb_SharePointSiteUrl` |
+| Model-driven app | `<prefix>_AppName` | `abc_ConferenceApp` |
+| Web resource | `<prefix>_path/filename.ext` | `abc_entityicon/svg/ring.svg` |
+| Environment variable | `<prefix>_AreaName` | `abc_SharePointSiteUrl` |
 
 ## Dataverse
 
-- Singular table names (`cb_session`), plural display names set explicitly.
+- Singular table names (`abc_session`), plural display names set explicitly.
 - Choices as global choices when more than one table uses them; option values start at the publisher's choice prefix x 10000.
 - Primary name column carries the human-readable name; don't add a second "Name" column.
-- Lookups: name the column after the target (`cb_sessionid` on attendee), set the cascade behaviour on purpose (restrict delete for reference data, cascade for owned children).
+- Lookups: name the column after the target (`abc_sessionid` on attendee), set the cascade behaviour on purpose (restrict delete for reference data, cascade for owned children).
 - Index-friendly filters in apps: `StartsWith` and equality on columns the app filters on.
 - A creation script (Web API or PnP) is covered in `modern-power-apps` (`references/data-scripts.md`) when an app goes with it.
 
 ## Model-driven apps and custom pages
 
 - Custom pages are canvas apps with `type="300"` in `solution.xml` RootComponents. They are added to an MDA in App Designer > Pages and opened from the sitemap, a command (`Xrm.Navigation.navigateTo` with `pageType: "custom"`), or as a side pane or dialog.
-- Typical patterns Cath uses: a full-screen landing page as the app's home, a side pane (about 340 px wide) showing related records or a PDF, a dialog variant with an overlay, and a command library page that hosts command bar Power Fx.
+- Typical patterns: a full-screen landing page as the app's home, a side pane (about 340 px wide) showing related records or a PDF, a dialog variant with an overlay, and a command library page that hosts command bar Power Fx.
 - Screen design belongs to `modern-power-apps`.
 
 ## Power Automate
@@ -81,7 +79,7 @@ It catches what the designer and Microsoft's `validate_flow` let through: invent
 
 ## One zip to import (default for new projects)
 
-Cath starts a project without running anything in a terminal or VS Code. Every new build is delivered as **one unmanaged solution zip** that she imports in make.powerapps.com (Solutions > Import solution). Scripts (Web API, PnP, pac) are only for when she asks for them. Read `references/solution-zip.md` before the first build in a session.
+A new project should start without anyone running anything in a terminal or VS Code. Every new build is delivered as **one unmanaged solution zip** that the user imports in make.powerapps.com (Solutions > Import solution). Scripts (Web API, PnP, pac) are only for when the user asks for them. Read `references/solution-zip.md` before the first build in a session.
 
 1. Agree the solution shape as usual: publisher, tables, flows, environment variables, connection references.
 2. Write `solution.json` in the project folder. It lists the solution, publisher, tables, flows, connection references and environment variables, plus `appZip` when there's a canvas app. The format is at the top of `scripts/build_solution_zip.py`.
@@ -107,7 +105,7 @@ The zip can hold tables with text, multiline text, local choice, date and date-t
 - Version format `Major.Minor.Build.Revision` (`1.0.0.1`); bump on every import to another environment.
 - Unmanaged in development, managed everywhere else.
 - Check `MissingDependencies` in `solution.xml` before deploying; missing dependencies are the most common import failure.
-- Source control: `pac solution export` then `pac solution unpack` into `~/Projects/<Customer|Work|Private>/<project>/solution/`; `pac solution pack` to rebuild. Commit only unpacked source, not zips.
+- Source control: `pac solution export` then `pac solution unpack` into the project's `solution/` folder; `pac solution pack` to rebuild. Commit only unpacked source, not zips.
 - Deployment settings files for connection references and environment variables per environment.
 - When an import fails: read the error's component and dependency, check the publisher prefix matches, then missing dependencies, then managed/unmanaged layering.
 
@@ -117,7 +115,6 @@ The zip can hold tables with text, multiline text, local choice, date and date-t
 - `references/reference-flow.json`: one complete flow that follows the standard; copy its shape.
 - `references/expression-pitfalls.md`: expression bugs that break generated flows, with fixes.
 - `references/flow-build-loop.md`: build, test and review flows with Microsoft's FlowAgent tools.
-- `references/demo-solution.md`: Cath's own `CustomPageDEMO` conference solution (tables, apps, flows), for when she works on that solution or wants an example to copy from.
 - `scripts/lint_flow.mjs`: the flow linter; `scripts/tests/run_tests.mjs` tests it.
 - `references/solution-zip.md`: what the importable zip holds, what's tested, what breaks an import, how to add a column type.
 - `scripts/build_solution_zip.py` with `assets/solution-template/`: builds the zip from `solution.json`.

@@ -1,30 +1,29 @@
 ---
 name: "modern-power-apps"
-description: "Builds and edits every Power Apps canvas app and custom page: responsive Fluent screens as pa.yaml to paste, a new .msapp built without Studio, or an app packed into a solution, plus optional SharePoint or Dataverse setup scripts. Use whenever Cath asks to build, edit, fix, redesign or restyle a canvas app, screen, custom page or component, write or fix Power Apps YAML or Power Fx in a screen, turn mockups into an app, set up colours or a theme, or fix layout that overflows or clips, even if she only says \"improve the UI\", \"add a filter to this screen\" or \"make me an app I can test\". Also covers existing apps built with classic controls. Not for Dataverse table design, flows, model-driven apps or solution ALM on their own: use power-platform for those."
+description: "Builds and edits every Power Apps canvas app and custom page: responsive Fluent screens as pa.yaml to paste, a new .msapp built without Studio, or an app packed into a solution, plus optional SharePoint or Dataverse setup scripts. Use whenever the user asks to build, edit, fix, redesign or restyle a canvas app, screen, custom page or component, write or fix Power Apps YAML or Power Fx in a screen, turn mockups into an app, set up colours or a theme, or fix layout that overflows or clips, even if they only say \"improve the UI\", \"add a filter to this screen\" or \"make me an app I can test\". Also covers existing apps built with classic controls. Not for Dataverse table design, flows, model-driven apps or solution ALM on their own: use power-platform for those."
 ---
 
 # Modern Power Apps
 
-How Cath builds canvas apps: a small design system in **App.Formulas**, **auto-layout containers all the way down**, a Fluent look (Segoe UI, white cards on light grey), and screens written as **pa.yaml**. The YAML can be pasted into Studio, built into a new `.msapp` (File > Open > Browse), or packed into a solution for `pac solution import`.
+How to build canvas apps with this skill: a small design system in **App.Formulas**, **auto-layout containers all the way down**, a Fluent look (Segoe UI, white cards on light grey), and screens written as **pa.yaml**. The YAML can be pasted into Studio, built into a new `.msapp` (File > Open > Browse), or packed into a solution for `pac solution import`.
 
 Works with:
-- `customer-safe`: anything from a client (export, pa.yaml, screenshot of their data) is scanned first, and you work only in the `.safe` copy. Customer data must never reach the chat.
-- `dev-project-folders`: the app's YAML and generator scripts live in `~/Projects/<Customer|Work|Private>/<project>/`, never in this skill's folder. For a new app it asks which of the three.
+- The app's YAML and generator scripts live in the project folder, never in this skill's folder.
 - `power-platform`: owns the solution around the app (publisher, tables, flows, model-driven apps, ALM). When both skills apply, ask one combined round of questions, not two.
 
-Never put customer or company names in reusable material (this skill, shared parts, templates). The app itself uses whatever names Cath gives.
+Never put customer or company names in reusable material (this skill, shared parts, templates). The app itself uses whatever names the user gives. Keep customer data out of the chat: work from a dev environment with fake data.
 
 ## New app or existing app
 
 This decides the controls, names and look, so settle it first.
 
 - **New app**: modern controls (versions in *Controls and their quirks*), the `CustomColors` design system, auto layout, control names with a type and screen prefix (`conLRow`, `lblLTitle`, `icoLBack`).
-- **Existing app**: mirror what is there. Read its YAML first, then reuse its control types and versions, its control names (even when they follow another convention, such as `cntHeader_1`), its colour formulas (`nfBrand`, `CustomColors` or hex) and Cath's own sizes and tweaks. Tenants accept the versions her apps already contain, and mixing control generations in one screen looks inconsistent. Offer to modernise, but don't do it unasked.
+- **Existing app**: mirror what is there. Read its YAML first, then reuse its control types and versions, its control names (even when they follow another convention, such as `cntHeader_1`), its colour formulas (`nfBrand`, `CustomColors` or hex) and the user's own sizes and tweaks. Tenants accept the versions the app already contains, and mixing control generations in one screen looks inconsistent. Offer to modernise, but don't do it unasked.
 - **Classic controls** in the app (`Classic/Button`, `Classic/TextInput`, `Classic/Icon`, `Classic/DropDown`, `BrowseLayout_..._pcfCore` galleries): read `references/classic-controls.md` before writing anything. Their property names differ (`Size` not `FontSize`, `.Text` vs `.Value`) and getting them wrong gives PA2108.
 
 ## Two layouts
 
-Cath uses two looks. Every screen in one app uses the same one.
+This skill has two looks. Every screen in one app uses the same one.
 
 | Layout | Looks like | Spec |
 |---|---|---|
@@ -58,8 +57,8 @@ Screens:
 - Every property value starts with `=` (a Power Fx expression); strings in double quotes inside it. `Children` is a list of one-key maps. Control names are unique across the whole app; 2-space indent. Exports contain empty values like `LayoutMaxHeight: =`; they are valid, leave them.
 - **The colon and `#` rule** (PA1001 / YamlInvalidSyntax): a single-line formula may not contain `:` or `#` anywhere, not even inside a text string (`{locX: 1}`, `"Status: "`, `"10:30"`, `"#1"`). Put every such formula, and every multi-line formula, in a `|-` block. Removing the space after the colon is not a fix. YAML quoting/escaping is not supported, comments inside formulas are `//`, and a record may not repeat a field name. `validate.py` checks the rule and `lib.emit_screen` writes blocks automatically.
 - Only real controls and properties. `assets/known_properties.json` lists the real property names per modern control; if unsure whether a property exists, leave it out and say so. Never invent control or property names.
-- Height arithmetic goes in a YAML comment on the line above, so Cath can follow it: `# 16 + 16 padding, 64 header, 84 filter, 2 x 12 gap = 204` then `Height: =Parent.Height - 204`.
-- Editing an existing screen: change only what was asked, keep names and Cath's tweaks, deliver the full screen file plus a short list of changes.
+- Height arithmetic goes in a YAML comment on the line above, so the user can follow it: `# 16 + 16 padding, 64 header, 84 filter, 2 x 12 gap = 204` then `Height: =Parent.Height - 204`.
+- Editing an existing screen: change only what was asked, keep names and the user's tweaks, deliver the full screen file plus a short list of changes.
 - `PDFViewer` can't go in a container, `Download()`/`Launch()` need an http(s) URL, and other traps: see `references/powerfx-patterns.md`.
 - Custom pages: same YAML; auto layout and `FillPortions` everywhere, no fixed X/Y. They read Dataverse tables directly.
 
@@ -86,25 +85,25 @@ Everything is in this skill's own folder; paths below are relative to it. Pastea
 ## Workflow
 
 0. **Start by asking** (one round, with tappable choices where the tool allows; skip only what the request already answers):
-   - **How it should be built**: for a new project the default is one solution zip Cath imports in the portal, with the app, tables and flows together (see *Packing into a solution*). Otherwise YAML to paste per screen, or a new `.msapp` to open in Studio.
+   - **How it should be built**: for a new project the default is one solution zip the user imports in the portal, with the app, tables and flows together (see *Packing into a solution*). Otherwise YAML to paste per screen, or a new `.msapp` to open in Studio.
    - **App name and what the app is for**: who uses it, the main tasks, which lists/tables it works on (or dummy data).
    - **Layout**: A (clean list) or B (brand top bar), see *Two layouts*. Skip for an existing app.
-   - **Solution and publisher**: the solution's display name and unique name (no spaces, e.g. `ExpenseTracker`), and the publisher: display name, unique name, prefix (2-8 lower-case letters) and, for a new publisher, the choice value prefix (5 digits, 10000-99999). **Always ask for the prefix; never assume one**, not even `cb`: client work uses the client's publisher. Ask whether the publisher already exists in the environment. These names are used everywhere: logical names (`<prefix>_request`), the Dataverse script, the solution and where the app is saved.
-   - **Data**: **None** (dummy data or existing lists/tables), **Dataverse tables in the solution zip** (the default for new data, with nothing to run) or **SharePoint** lists. SharePoint lists can't go in a solution, so say that they need a PnP script or manual setup, and offer Dataverse instead. Write a script only when Cath asks for one.
+   - **Solution and publisher**: the solution's display name and unique name (no spaces, e.g. `ExpenseTracker`), and the publisher: display name, unique name, prefix (2-8 lower-case letters) and, for a new publisher, the choice value prefix (5 digits, 10000-99999). **Always ask for the prefix; never assume one**: client work uses the client's publisher. Ask whether the publisher already exists in the environment. These names are used everywhere: logical names (`<prefix>_request`), the Dataverse script, the solution and where the app is saved.
+   - **Data**: **None** (dummy data or existing lists/tables), **Dataverse tables in the solution zip** (the default for new data, with nothing to run) or **SharePoint** lists. SharePoint lists can't go in a solution, so say that they need a PnP script or manual setup, and offer Dataverse instead. Write a script only when the user asks for one.
    - **Design ideas**: screens in mind, a reference app or screenshot, mockups first or straight to building. Offer concrete options (KPI tiles, filter chips, side panel summary, rating summary).
    - **Colour theme**: the ready themes in *Colour themes* (name plus Primary, Accent and Background swatches) or the brand's own colours (hex values or a brand guide).
    Then confirm the plan in two or three lines before building.
 1. **Understand the data and screens first.** Read the existing pa.yaml or exported solution if there is one (`pac solution export`; the app is `CanvasApps/*_DocumentUri.msapp`; readable YAML is `Src\*.pa.yaml` inside it). Keep control names, variables and data source names; formulas that work are kept and only re-housed in the new layout. For a new data model (and always when a data script is part of the build), agree the lists/tables, columns with types, choices and lookups first; the script and the YAML use the same names.
 2. **Agree the look before building big things.** For a redesign of several screens, show mockups first (one artboard per screen, same colours and Fluent styling). Edits on the mockups are the spec.
 3. **Design tokens in App.Formulas** (see *Colour system*). Every colour in a screen refers to a token; nothing is typed as a hex twice.
-4. **Build each screen** with the layout spec and the recipes below. Generating YAML from Python with `scripts/parts.py` keeps names consistent and the layout rules applied; hand-written YAML is fine for small changes. Comment Power Fx so Cath can follow it, in the app's language.
+4. **Build each screen** with the layout spec and the recipes below. Generating YAML from Python with `scripts/parts.py` keeps names consistent and the layout rules applied; hand-written YAML is fine for small changes. Comment Power Fx so the user can follow it, in the app's language.
 5. **Validate** before handing over: `python3 scripts/validate.py <yaml dir>` (YAML parses, unique control names, every referenced control exists, brackets balance, the colon/`#` rule holds).
 6. **Deliver** one of:
-   - **Paste**: full screen YAML per file. Tell Cath: delete the old screen first, then paste (pasting next to a screen with the same control names makes Studio rename everything `_1` and breaks formulas).
+   - **Paste**: full screen YAML per file. Tell the user: delete the old screen first, then paste (pasting next to a screen with the same control names makes Studio rename everything `_1` and breaks formulas).
    - **New app**: `scripts/build_new_app.py` writes a `.msapp` with no data sources (see *Building a new app*).
    - **Pack** (the default for a new project): `scripts/pack_solution.py`, then `power-platform`'s `scripts/build_solution_zip.py` adds the tables, flows, connection references and environment variables (see *Packing into a solution*). Also write the `.msapp` alone for a preview.
    Always also hand over the YAML and `App.Formulas.txt` (plus `App.OnStart.txt` if the app still needs one) as plain text, and the data script if one was chosen.
-7. **After the first open/import**, ask for the App checker > Formulas list if anything is red, and later an export, then diff `Src\*.pa.yaml` against what you sent. Cath's tweaks (sizes, paddings, colours) are the new baseline, never revert them.
+7. **After the first open/import**, ask for the App checker > Formulas list if anything is red, and later an export, then diff `Src\*.pa.yaml` against what you sent. The user's tweaks (sizes, paddings, colours) are the new baseline, never revert them.
 
 ## Colour system (App.Formulas)
 
@@ -164,7 +163,7 @@ From a brand colour: Primary = the brand, Dark and Darker about 15% and 30% dark
 
 ## Formulas, not OnStart
 
-Microsoft's guidance (and how Cath builds): declare things in **App.Formulas** and keep **App.OnStart** empty or nearly so. Named formulas are evaluated when first needed, always stay up to date and have no ordering or timing problems; OnStart is a list of work that blocks the first screen.
+Microsoft's guidance, and how this skill builds: declare things in **App.Formulas** and keep **App.OnStart** empty or nearly so. Named formulas are evaluated when first needed, always stay up to date and have no ordering or timing problems; OnStart is a list of work that blocks the first screen.
 
 - **Named formulas** for everything calculated rather than changed by the user: colour tokens, style and lookup tables, constants, the current user (`Me = User()`, `MyProfile = Office365Users.MyProfileV2()`), shared lists for dropdowns, filtered views (`OpenItems = Filter(Items, Status.Value = "Open")`) and read-only dummy data.
 - **`App.StartScreen`** chooses the first screen (`=If(Param("id") <> "", ScreenDetail, ScreenList)`), never `Navigate()` in OnStart. Don't let StartScreen depend on a variable set in OnStart.
@@ -232,17 +231,17 @@ Read `references/build-notes.md` before the first build in a session. `NOT BUILT
 - `<yaml dir>`: `App.pa.yaml` (`Formulas`, `OnStart`, `StartScreen`) + one `Screen*.pa.yaml` per screen. Screen order: StartScreen first, then alphabetical, or `--screens`.
 - The template `assets/base.msapp` (saved by Studio, one instance of each control type, neutral defaults) supplies the control JSON. Allowed types: GroupContainer (AutoLayout/ManualLayout), Label, Rectangle, ModernText, ModernButton, ModernIcon, ModernTextInput, ModernToggle, ModernDropdown, ModernCombobox, Gallery (Vertical), HtmlViewer. Anything else (Image, classic controls, forms, real data sources) is added in Studio afterwards.
 - The app gets its own modern theme named after the app with `--brand` as base colour, no data sources (sample static ones only), a new app Id, an empty App checker result.
-- Tell Cath: open it with Studio File > Open > Browse, then Save. Data sources are connected in Studio later; the collections and named formula tables show what to replace.
+- Tell the user: open it with Studio File > Open > Browse, then Save. Data sources are connected in Studio later; the collections and named formula tables show what to replace.
 - If a solution was named in step 0, the saved app belongs in it: open the solution in make.powerapps.com > Add existing > App > Canvas app > Outside Dataverse. Then connect the lists or tables the data script created.
 
 ## Packing into a solution (no Studio)
 
 `python3 scripts/pack_solution.py <app.msapp> <out dir> --solution <UniqueName> --solution-name "<Display name>" --publisher <UniqueName> --publisher-name "<Display name>" --prefix <prefix> [--option-prefix 12345] [--app-name "..."] [--brand "#hex"] [--version 1.0.0.1]`
 
-- Puts a `.msapp` from `build_new_app.py` into a **new unmanaged solution** with the publisher and solution from step 0, laid out like a make.powerapps.com export. Cath imports it in Solutions > Import solution.
-- When the project also has tables, flows, connection references or environment variables, this zip is only the app part. Write it to `build/<Solution>_app.zip` and set it as `appZip` in the project's `solution.json`. `power-platform`'s `build_solution_zip.py` then builds the one zip Cath imports.
+- Puts a `.msapp` from `build_new_app.py` into a **new unmanaged solution** with the publisher and solution from step 0, laid out like a make.powerapps.com export. The user imports it in Solutions > Import solution.
+- When the project also has tables, flows, connection references or environment variables, this zip is only the app part. Write it to `build/<Solution>_app.zip` and set it as `appZip` in the project's `solution.json`. `power-platform`'s `build_solution_zip.py` then builds the one zip the user imports.
 - The app's logical name is derived from the solution and app name, so it stays the same between versions and an import updates the same app. Bump `--version` on every import.
-- The packed app has no data sources. After the first import Cath connects them in Studio, and from then on the solution export is the source of truth (`pac solution export --name <UniqueName>`): change screens by pasting YAML into Studio, or rebuild and re-pack only while the app still has no real connections.
+- The packed app has no data sources. After the first import the user connects them in Studio, and from then on the solution export is the source of truth (`pac solution export --name <UniqueName>`): change screens by pasting YAML into Studio, or rebuild and re-pack only while the app still has no real connections.
 
 What the build does and why (all learned the hard way):
 - Studio loads `Controls\N.json` (one per screen, N = the screen's ControlUniqueId, full rule list for every control); `Src\*.pa.yaml` is a review copy it ignores. Every new control is **cloned from a control of the same template** in `assets/base.msapp` and its rules reset to template defaults, so only template control types can be built. New control types and **data sources are added in Studio**; hand-made data source metadata does not load ("Name isn't valid ... isn't recognized" everywhere).
@@ -255,6 +254,6 @@ What the build does and why (all learned the hard way):
 
 ## Delivering
 
-- Say which screens changed or exist and what Cath must do in Studio (open, add a data source, delete-then-paste), in that order, as numbered steps.
+- Say which screens changed or exist and what the user must do in Studio (open, add a data source, delete-then-paste), in that order, as numbered steps.
 - Hand over the YAML and `App.Formulas.txt` (and `App.OnStart.txt` if any) next to the app file, and for solutions the zip plus the exact pac command.
 - With a data script, running it is step 1: give the exact command with real parameters, the module it needs and the permissions it needs (see `references/data-scripts.md`).

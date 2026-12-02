@@ -82,10 +82,10 @@ at most 260 characters**; longer notes break the flow on save or import.
   channel IDs, email addresses, Dataverse URLs, record IDs, thresholds that
   differ between dev, test and prod.
 - Environment variables: display name in sentence case (`Orders site URL`),
-  schema name `<prefix>_PascalCase` (`cb_OrdersSiteUrl`). In the definition
-  each one is a parameter keyed `"Orders site URL (cb_OrdersSiteUrl)"` with
+  schema name `<prefix>_PascalCase` (`abc_OrdersSiteUrl`). In the definition
+  each one is a parameter keyed `"Orders site URL (abc_OrdersSiteUrl)"` with
   `metadata.schemaName`, and actions use
-  `@parameters('Orders site URL (cb_OrdersSiteUrl)')`.
+  `@parameters('Orders site URL (abc_OrdersSiteUrl)')`.
 - Every flow that alerts needs alert environment variables; reuse the ones
   already in the solution.
 - Every connector goes through a connection reference.

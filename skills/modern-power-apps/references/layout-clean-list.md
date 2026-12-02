@@ -1,6 +1,6 @@
 # Layout A: clean list
 
-Cath's approved list-screen layout, taken from a screen she signed off. Use these sizes by
+An approved list-screen layout, taken from a real screen. Use these sizes by
 default for layout A. They were measured on classic controls; in a new app build the same
 layout with modern controls and `CustomColors` tokens (mapping at the bottom).
 
@@ -35,7 +35,7 @@ Neutral colours everywhere else: no blue or brand-filled backgrounds except the 
 |---|---|
 | RGBA(245,245,245) screen | `CustomColors.Background.Default` set to `RGBA(245,245,245,1)` |
 | brand colour | `CustomColors.Brand.Primary` |
-| greys 214 / 237 / 235 / 248 | `Neutral.Slate200` / `Slate100` / `Slate200` / `Slate50` (close enough; keep exact values if Cath asks) |
+| greys 214 / 237 / 235 / 248 | `Neutral.Slate200` / `Slate100` / `Slate200` / `Slate50` (close enough; keep exact values if the user asks) |
 | Classic button, primary | `ModernButton` (takes the theme colour; `build_new_app.py --brand`) |
 | Classic button, secondary or segmented | `ModernButton` with `Appearance: =ButtonAppearance.Outline`; selected state via `FontWeight` and a 2px brand-bordered container if needed |
 | Classic text input | `ModernTextInput` (`.Text`) |

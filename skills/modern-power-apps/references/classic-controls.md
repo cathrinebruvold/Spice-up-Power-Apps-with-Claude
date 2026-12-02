@@ -1,7 +1,7 @@
 # Classic controls (existing apps)
 
 Read this before editing an app that uses classic controls. Versions marked ✔ are accepted in
-Cath's tenant. Reuse exactly what the app's YAML already contains; this table is for adding
+a real tenant. Reuse exactly what the app's YAML already contains; this table is for adding
 controls of the same generation. Last checked: November 2026.
 
 In these apps the names usually follow the older convention (`cntHeader_1`, `lblTitle_1`,
@@ -19,7 +19,7 @@ In these apps the names usually follow the older convention (`cntHeader_1`, `lbl
 
 | Control | Notes |
 |---|---|
-| `TextInput@0.0.54` ✔ | Older **modern** text input found in Cath's apps. Read `.Value`. `Value`, `Placeholder`, `DisplayMode`, `Appearance: ='TextInputCanvas.Appearance'.FilledDarker / FilledLighter / Underline`, `FontSize`, `TriggerOutput: ='TextInputCanvas.TriggerOutput'.FocusOut` |
+| `TextInput@0.0.54` ✔ | Older **modern** text input found in real apps. Read `.Value`. `Value`, `Placeholder`, `DisplayMode`, `Appearance: ='TextInputCanvas.Appearance'.FilledDarker / FilledLighter / Underline`, `FontSize`, `TriggerOutput: ='TextInputCanvas.TriggerOutput'.FocusOut` |
 | `Classic/TextInput@2.3.2` ✔ | Read `.Text`. `Default`, `HintText`, `Clear`, `Size`, `BorderColor`, `FocusedBorderColor`, `HoverFill`, `Radius*` |
 | `Classic/Button@2.2.0` ✔ | Font size is **`Size`** (`FontSize` gives PA2108). `Text`, `OnSelect`, `Fill`, `Color`, `HoverFill`, `HoverColor`, `HoverBorderColor`, `BorderColor`, `BorderThickness`, `FontWeight`, `Radius*`, `DisplayMode`, `Tooltip` |
 | `Classic/DropDown@2.3.1` ✔ | `Items: =[25,50,100]` + `Items.Value: =Value`, `Default`, read `.SelectedText.Value`; `ChevronFill`, `ChevronBackground`, `ChevronHover*`, `SelectionFill`, `SelectionColor` |

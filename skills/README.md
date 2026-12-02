@@ -35,8 +35,9 @@ Start Claude Code again, then ask for something like "Build me a screen to appro
 
 ## Before you use them
 
-- **They're written for me.** The instructions say "Cath", use my two layouts and my naming conventions, and mention two helper skills that aren't in this repo: `customer-safe` (keeps customer data out of the chat) and `dev-project-folders` (where projects live on my Mac). Claude works fine without those, but read `SKILL.md` and change anything that isn't how you build. That's the point: a skill should describe *your* conventions.
-- **Publisher prefix:** the skills always ask for one. Use your own.
+- **They follow my conventions.** The layouts, colours and naming are how I build. They work as they are, but a skill is at its best when it describes *your* way of working, so see the checklist below.
+- **Publisher prefix:** the skills always ask for one, and the examples use `abc`. Use your own.
+- **Keep customer data out of the chat.** Build against a dev environment with made-up data.
 - **Dev environments only.** Import into a dev or sandbox environment and test before anything moves on.
 - **What's been tested** is written down in `power-platform/references/solution-zip.md`. If a column type isn't listed as tested, check the import before you rely on it.
 
@@ -44,13 +45,11 @@ Start Claude Code again, then ask for something like "Build me a screen to appro
 
 A skill works best when it describes how *you* build. Before you rely on these, go through `SKILL.md` and its references and change:
 
-1. **The name.** Replace "Cath" with you, or with "the maker".
-2. **Layouts and colours.** `modern-power-apps` has my two layouts (a clean list and a brand top bar) and my colour tokens. Swap in your own, or your client's design system.
-3. **Control names.** Mine use a type and screen prefix (`conLRow`, `lblLTitle`). Use your team's convention.
-4. **Publisher prefix and naming.** The table in `power-platform/SKILL.md` shows my patterns. Put yours in.
-5. **Flow standards.** `power-platform/references/flow-standards.md` has my rules: Try/Catch/Finally, verb + noun action names, environment variables. Keep what you agree with.
-6. **Folders.** Remove the lines about `~/Projects` and the two helper skills that aren't in this repo, or point them at your own.
-7. **What's tested.** Clear `solution-zip.md`'s tested list and fill it in as you prove things in your own tenant.
+1. **Layouts and colours.** `modern-power-apps` has my two layouts (a clean list and a brand top bar) and my colour tokens. Swap in your own, or your client's design system.
+2. **Control names.** Mine use a type and screen prefix (`conLRow`, `lblLTitle`). Use your team's convention.
+3. **Publisher prefix and naming.** The table in `power-platform/SKILL.md` shows the patterns. Put yours in.
+4. **Flow standards.** `power-platform/references/flow-standards.md` has my rules: Try/Catch/Finally, verb + noun action names, environment variables. Keep what you agree with.
+5. **What's tested.** Clear `solution-zip.md`'s tested list and fill it in as you prove things in your own tenant.
 
 Then try three or four of your usual requests and fix whatever Claude gets wrong. Every fix you write down makes the next build better.
 
