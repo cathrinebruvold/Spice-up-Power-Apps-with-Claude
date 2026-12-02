@@ -1,6 +1,8 @@
 # Spice up Power Apps Development with Claude
 
-Everything from my session at Power Summit Prague 2026: the slides, the two Claude skills I use every week to build Power Apps, the demo prompts word for word, and a setup guide for Microsoft's canvas apps plugin.
+Everything from my session at Power Summit Prague 2026: the slides, the two Claude skills I use every week to build Power Apps, and a setup guide for Microsoft's canvas apps plugin.
+
+![The "Pick a door" slide: four demos the audience chooses between](images/hub-slide.jpg)
 
 I'm Cathrine Bruvold (Cath), Head of Power Platform at Point Taken and Microsoft MVP in Power Apps.
 
@@ -10,7 +12,6 @@ I'm Cathrine Bruvold (Cath), Head of Power Platform at Point Taken and Microsoft
 |---|---|
 | [`slides/`](slides/) | The deck from the session (PowerPoint). Play it in Slide Show: the hub slide is clickable and the demo slides type out their prompts. |
 | [`skills/`](skills/) | My two Power Platform skills: `modern-power-apps` for canvas apps and custom pages, `power-platform` for Dataverse, flows and solutions. |
-| [`demos/`](demos/) | The four demos, with the prompts I typed and what to look for. The debugging demo has its own walkthrough. |
 | [`guides/`](guides/) | How to set up Claude Code (or GitHub Copilot CLI) with the canvas apps plugin so the agent edits your app live in Studio. |
 
 ## The session in one paragraph
@@ -21,7 +22,7 @@ Building canvas apps one control at a time in Power Apps Studio gets old fast. T
 
 1. **Try a skill.** Copy a folder from [`skills/`](skills/) into your own skills folder (see [`skills/README.md`](skills/README.md)), then ask Claude for a screen.
 2. **Watch the agent work in Studio.** Follow the [canvas plugin setup guide](guides/canvas-mcp-setup.md).
-3. **Steal the prompts.** They're in [`demos/README.md`](demos/README.md).
+3. **Make the skills yours.** Change the conventions in `SKILL.md` to match how you build. The checklist is in [`skills/README.md`](skills/README.md#make-them-yours).
 
 ## Useful links
 

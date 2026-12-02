@@ -40,6 +40,20 @@ Start Claude Code again, then ask for something like "Build me a screen to appro
 - **Dev environments only.** Import into a dev or sandbox environment and test before anything moves on.
 - **What's been tested** is written down in `power-platform/references/solution-zip.md`. If a column type isn't listed as tested, check the import before you rely on it.
 
+## Make them yours
+
+A skill works best when it describes how *you* build. Before you rely on these, go through `SKILL.md` and its references and change:
+
+1. **The name.** Replace "Cath" with you, or with "the maker".
+2. **Layouts and colours.** `modern-power-apps` has my two layouts (a clean list and a brand top bar) and my colour tokens. Swap in your own, or your client's design system.
+3. **Control names.** Mine use a type and screen prefix (`conLRow`, `lblLTitle`). Use your team's convention.
+4. **Publisher prefix and naming.** The table in `power-platform/SKILL.md` shows my patterns. Put yours in.
+5. **Flow standards.** `power-platform/references/flow-standards.md` has my rules: Try/Catch/Finally, verb + noun action names, environment variables. Keep what you agree with.
+6. **Folders.** Remove the lines about `~/Projects` and the two helper skills that aren't in this repo, or point them at your own.
+7. **What's tested.** Clear `solution-zip.md`'s tested list and fill it in as you prove things in your own tenant.
+
+Then try three or four of your usual requests and fix whatever Claude gets wrong. Every fix you write down makes the next build better.
+
 ## How they got better
 
 Most rules in these skills came from something breaking once. A few examples:
