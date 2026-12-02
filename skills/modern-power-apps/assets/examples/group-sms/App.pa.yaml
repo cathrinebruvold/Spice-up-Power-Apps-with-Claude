@@ -1,0 +1,60 @@
+App:
+  Properties:
+    Formulas: |-
+      =// Brand and neutral colours (Ocean theme). Change them here and the whole app follows.
+      CustomColors = {
+          Background: { Default: RGBA(246,248,251,1), Inverted: RGBA(18,58,107,1), Tinted: RGBA(237,243,251,1) },
+          Semantic: { SurfaceDefault: RGBA(255,255,255,1), SurfaceHover: RGBA(237,243,251,1), SurfaceTinted: RGBA(246,249,253,1), Action: RGBA(31,95,173,1) },
+          Neutral: {
+              White: RGBA(255,255,255,1), Slate50: RGBA(248,250,252,1), Slate100: RGBA(241,245,249,1),
+              Slate200: RGBA(226,232,240,1), Slate300: RGBA(203,213,225,1), Slate400: RGBA(148,163,184,1),
+              Slate500: RGBA(100,116,139,1), Slate600: RGBA(71,85,105,1), Slate700: RGBA(51,65,85,1),
+              Slate900: RGBA(15,23,42,1)
+          },
+          Global: {
+              Information: { Soft: RGBA(219,234,254,1), Dark: RGBA(30,64,175,1), Dot: RGBA(37,99,235,1) },
+              Warning: { Soft: RGBA(254,243,199,1), Dark: RGBA(146,64,14,1), Dot: RGBA(217,119,6,1) }
+          },
+          Brand: {
+              Primary: RGBA(31,95,173,1), Dark: RGBA(24,76,138,1), Darker: RGBA(18,58,107,1),
+              Light: RGBA(198,216,239,1), Tint: RGBA(237,243,251,1),
+              Accent: RGBA(232,115,90,1), AccentDark: RGBA(180,80,58,1), AccentSoft: RGBA(252,233,228,1)
+          }
+      };
+
+      // Group -> pill colours. The group name decides the colour, so a group always looks the same.
+      GroupStyle = Table(
+          { grp: "Board",      background: RGBA(225,239,254,1), text: RGBA(30,64,175,1) },
+          { grp: "Volunteers", background: RGBA(220,252,231,1), text: RGBA(22,101,52,1) },
+          { grp: "Coaches",    background: RGBA(254,243,199,1), text: RGBA(146,64,14,1) },
+          { grp: "Parents",    background: RGBA(237,233,254,1), text: RGBA(91,33,182,1) }
+      );
+
+
+      // Dummy contacts. Replace with a SharePoint list or Dataverse table later (same column names).
+      ContactsSeed = Table(
+          { ID: 1,  Name: "Ingrid Haugen",    Phone: "+47 000 00 001",  Group: "Board" },
+          { ID: 2,  Name: "Lars Nilsen",      Phone: "+47 000-00-002",  Group: "Board" },
+          { ID: 3,  Name: "Maja Berg",        Phone: "+47 000 00 003",  Group: "Volunteers" },
+          { ID: 4,  Name: "Ole Johansen",     Phone: "+47 (000) 00 004", Group: "Volunteers" },
+          { ID: 5,  Name: "Sofie Larsen",     Phone: "+47 000 00 005",  Group: "Volunteers" },
+          { ID: 6,  Name: "Henrik Berg",      Phone: "+47 000 00 006",  Group: "Coaches" },
+          { ID: 7,  Name: "Emma Solberg",     Phone: "+47 000 00 007",  Group: "Coaches" },
+          { ID: 8,  Name: "Jonas Pedersen",   Phone: "+47 000 00 008",  Group: "Parents" },
+          { ID: 9,  Name: "Nora Kristiansen", Phone: "+47 000 00 009",  Group: "Parents" },
+          { ID: 10, Name: "Elias Bakke",      Phone: "+47 000 00 010",  Group: "Parents" },
+          { ID: 11, Name: "Thea Lund",        Phone: "+47 000 00 011",  Group: "Parents" },
+          { ID: 12, Name: "Aksel Moen",       Phone: "+47 000 00 012",  Group: "Coaches" }
+      );
+
+      // Remove spaces, dashes and brackets so the phone gets a clean number.
+      CleanPhone(phone: Text): Text = Substitute(Substitute(Substitute(Substitute(phone, " ", ""), "-", ""), "(", ""), ")", "");
+
+      // Build the sms link. iOS and Android want different formats for several recipients.
+      SmsLink(numbers: Text, body: Text): Text =
+          If(
+              Host.OSType = "iOS",
+              "sms:/open?addresses=" & numbers & "&body=" & EncodeUrl(body),
+              "sms:" & numbers & "?body=" & EncodeUrl(body)
+          );
+    StartScreen: =ScreenSMS

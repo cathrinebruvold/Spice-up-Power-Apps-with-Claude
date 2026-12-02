@@ -1,0 +1,172 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$authentication": { "defaultValue": {}, "type": "SecureObject" },
+    "$connections": { "defaultValue": {}, "type": "Object" },
+    "Orders site URL (cb_OrdersSiteUrl)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": { "schemaName": "cb_OrdersSiteUrl", "description": "SharePoint site that holds the Orders list" }
+    },
+    "Orders list ID (cb_OrdersListId)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": { "schemaName": "cb_OrdersListId", "description": "ID of the Orders list" }
+    },
+    "Summary team ID (cb_SummaryTeamId)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": { "schemaName": "cb_SummaryTeamId", "description": "Team that receives the daily summary" }
+    },
+    "Summary channel ID (cb_SummaryChannelId)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": { "schemaName": "cb_SummaryChannelId", "description": "Channel that receives the daily summary" }
+    },
+    "Alert team ID (cb_AlertTeamId)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": { "schemaName": "cb_AlertTeamId", "description": "Team that receives failure alerts" }
+    },
+    "Alert channel ID (cb_AlertChannelId)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": { "schemaName": "cb_AlertChannelId", "description": "Channel that receives failure alerts" }
+    }
+  },
+  "triggers": {
+    "Every_weekday_at_7": {
+      "type": "Recurrence",
+      "recurrence": {
+        "frequency": "Week",
+        "interval": 1,
+        "timeZone": "W. Europe Standard Time",
+        "schedule": {
+          "weekDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "hours": ["7"],
+          "minutes": [0]
+        }
+      }
+    }
+  },
+  "actions": {
+    "Try": {
+      "type": "Scope",
+      "description": "Gets today's open orders and posts a summary to the orders channel.",
+      "runAfter": {},
+      "actions": {
+        "Get_open_orders": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('Orders site URL (cb_OrdersSiteUrl)')",
+              "table": "@parameters('Orders list ID (cb_OrdersListId)')",
+              "$filter": "Status eq 'Open'",
+              "$top": 5000
+            }
+          },
+          "runtimeConfiguration": { "paginationPolicy": { "minimumItemCount": 5000 } }
+        },
+        "Format_order_lines": {
+          "type": "Select",
+          "runAfter": { "Get_open_orders": ["Succeeded"] },
+          "inputs": {
+            "from": "@outputs('Get_open_orders')?['body/value']",
+            "select": "@concat(item()?['Title'], ' (', coalesce(item()?['Customer'], 'no customer'), ')')"
+          }
+        },
+        "Post_order_summary": {
+          "type": "OpenApiConnection",
+          "runAfter": { "Format_order_lines": ["Succeeded"] },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+              "operationId": "PostMessageToConversation",
+              "connectionName": "shared_teams"
+            },
+            "parameters": {
+              "poster": "Flow bot",
+              "location": "Channel",
+              "body/recipient/groupId": "@parameters('Summary team ID (cb_SummaryTeamId)')",
+              "body/recipient/channelId": "@parameters('Summary channel ID (cb_SummaryChannelId)')",
+              "body/messageBody": "<p><b>Open orders @{convertFromUtc(utcNow(), 'W. Europe Standard Time', 'dd.MM.yyyy')}: @{length(body('Format_order_lines'))}</b></p><p>@{join(body('Format_order_lines'), '<br>')}</p>"
+            }
+          }
+        }
+      }
+    },
+    "Catch": {
+      "type": "Scope",
+      "description": "Runs only if Try failed or timed out. Finds the failed action and alerts the support channel.",
+      "runAfter": { "Try": ["Failed", "TimedOut"] },
+      "actions": {
+        "Get_failed_actions": {
+          "type": "Query",
+          "runAfter": {},
+          "inputs": {
+            "from": "@result('Try')",
+            "where": "@or(equals(item()?['status'], 'Failed'), equals(item()?['status'], 'TimedOut'))"
+          }
+        },
+        "Build_run_link": {
+          "type": "Compose",
+          "runAfter": { "Get_failed_actions": ["Succeeded"] },
+          "inputs": "@concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])"
+        },
+        "Post_failure_alert": {
+          "type": "OpenApiConnection",
+          "runAfter": { "Build_run_link": ["Succeeded"] },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+              "operationId": "PostMessageToConversation",
+              "connectionName": "shared_teams"
+            },
+            "parameters": {
+              "poster": "Flow bot",
+              "location": "Channel",
+              "body/recipient/groupId": "@parameters('Alert team ID (cb_AlertTeamId)')",
+              "body/recipient/channelId": "@parameters('Alert channel ID (cb_AlertChannelId)')",
+              "body/messageBody": "<p><b>@{workflow()?['tags']?['flowDisplayName']} failed</b></p><p>Action: @{first(body('Get_failed_actions'))?['name']}<br>Error: @{coalesce(first(body('Get_failed_actions'))?['error']?['message'], first(body('Get_failed_actions'))?['outputs']?['body']?['error']?['message'], 'See the run for details')}</p><p><a href=\"@{outputs('Build_run_link')}\">Open the failed run</a></p>"
+            }
+          }
+        }
+      }
+    },
+    "Finally": {
+      "type": "Scope",
+      "description": "Always runs. Clean-up goes here, then the run is marked Failed if Catch ran.",
+      "runAfter": { "Catch": ["Succeeded", "Failed", "Skipped", "TimedOut"] },
+      "actions": {
+        "Check_if_the_work_failed": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "not": [ { "equals": ["@actions('Catch')?['status']", "Skipped"] } ]
+          },
+          "actions": {
+            "Mark_run_as_failed": {
+              "type": "Terminate",
+              "runAfter": {},
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "FlowFailed",
+                  "message": "@{coalesce(first(body('Get_failed_actions'))?['name'], 'An action')} failed. Details were posted to the alert channel."
+                }
+              }
+            }
+          },
+          "else": { "actions": {} }
+        }
+      }
+    }
+  }
+}

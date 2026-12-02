@@ -1,0 +1,168 @@
+{
+  "properties": {
+    "displayName": "Order reminder",
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1
+          }
+        }
+      },
+      "actions": {
+        "Get_items": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://contoso.sharepoint.com/sites/Sales",
+              "table": "6f1c2a7e-3b9d-4c55-8e1a-2d7f90b4c123"
+            }
+          }
+        },
+        "Apply_to_each": {
+          "type": "Foreach",
+          "foreach": "@{body('Get items')?['value']}",
+          "runAfter": {
+            "Get_items": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 20
+            }
+          },
+          "actions": {
+            "Initialize_variable": {
+              "type": "InitializeVariable",
+              "runAfter": {},
+              "inputs": {
+                "variables": [
+                  {
+                    "name": "Counter",
+                    "type": "integer",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            "Condition": {
+              "type": "If",
+              "runAfter": {
+                "Initialize_variable": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@item()['Status']",
+                      "Open"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Set_variable": {
+                  "type": "SetVariable",
+                  "runAfter": {},
+                  "inputs": {
+                    "name": "Total",
+                    "value": "@add(variables('Total'), 1)"
+                  }
+                },
+                "Compose": {
+                  "type": "Compose",
+                  "runAfter": {
+                    "Set_variable": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": "@toUpperCase(items('Apply_to_each_2')?['Title'])"
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          }
+        },
+        "Send_an_email_(V2)": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "operationId": "SendEmailV2",
+              "connectionName": "shared_office365"
+            },
+            "parameters": {
+              "emailMessage/To": "cath@contoso.com",
+              "emailMessage/Subject": "Orders @{formatDateTime(utcNow(), 'dd.MM.yyyy')}",
+              "emailMessage/Body": "<p>Open orders: @{variables('Total')}</p><p>@{concat('Status: ', body('Compose')}</p>"
+            }
+          }
+        },
+        "HTTP": {
+          "type": "Http",
+          "runAfter": {
+            "Send_an_email_(V2)": [
+              "Succeeded",
+              "Completed"
+            ]
+          },
+          "inputs": {
+            "method": "POST",
+            "uri": "https://api.example.com/orders",
+            "headers": {
+              "Authorization": "Bearer abc123"
+            },
+            "body": "@body('Get_items')['value']"
+          }
+        },
+        "Do_until": {
+          "type": "Until",
+          "runAfter": {
+            "HTTP": [
+              "Succeeded"
+            ]
+          },
+          "expression": "@equals(outputs('HTTP')?['statusCode'], 200)",
+          "actions": {
+            "Reset_list": {
+              "type": "Compose",
+              "runAfter": {},
+              "inputs": "@createArray()"
+            }
+          },
+          "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      }
+    }
+  }
+}

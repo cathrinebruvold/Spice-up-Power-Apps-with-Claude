@@ -1,0 +1,5 @@
+App:
+  Properties:
+    Formulas: |-
+      =Fruits = Table({Name: "Apple", Colour: "Red"}, {Name: "Banana", Colour: "Yellow"}, {Name: "Kiwi", Colour: "Green"});
+    StartScreen: =ScreenTest

@@ -1,0 +1,69 @@
+Screens:
+  ScreenTemplate:
+    Properties:
+      Fill: =RGBA(246,248,251,1)
+    Children:
+      - conRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+          Children:
+            - lblSample:
+                Control: Label
+                Properties:
+                  Text: ="Label"
+            - btnSample:
+                Control: ModernButton
+                Properties:
+                  Text: ="Button"
+            - icoSample:
+                Control: ModernIcon
+                Properties:
+                  Icon: ="Add"
+            - txtSample:
+                Control: ModernTextInput
+                Properties:
+                  Placeholder: ="Text"
+            - tglSample:
+                Control: ModernToggle
+                Properties:
+                  Label: ="Toggle"
+            - recSample:
+                Control: Rectangle
+                Properties:
+                  Height: =1
+            - txtModernSample:
+                Control: ModernText
+                Properties:
+                  Text: ="Text"
+            - drpSample:
+                Control: ModernDropdown
+                Properties:
+                  Items: =["One", "Two"]
+            - cmbSample:
+                Control: ModernCombobox
+                Properties:
+                  Items: =["One", "Two"]
+            - htmlSample:
+                Control: HtmlViewer
+                Properties:
+                  HtmlText: ="<b>Html</b>"
+            - conManualSample:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Children:
+                  - lblManualSample:
+                      Control: Label
+                      Properties:
+                        Text: ="Label"
+            - galSample:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  Items: =CustomGallerySample
+                Children:
+                  - lblGalSample:
+                      Control: Label
+                      Properties:
+                        Text: =ThisItem.SampleHeading

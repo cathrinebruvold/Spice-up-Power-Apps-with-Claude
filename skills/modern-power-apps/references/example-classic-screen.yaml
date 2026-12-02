@@ -1,0 +1,65 @@
+# Full working example: Copilot Studio Transcript Analyzer screen
+# Demonstrates: GridLayout, AutoLayout, ManualLayout, HtmlViewer glassmorphism,
+# Gallery with Switch filtering, filter button bar, ParseJSON, ClearCollect, Copy()
+
+Screens:
+  TranscriptScreen:
+    Properties:
+      Fill: =ColorValue("#f1f5f9")
+      OnVisible: =Set(varFilter, "All")
+    Children:
+      - cntMainGrid_1:
+          Control: GroupContainer@1.5.0
+          Variant: GridLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height-(Parent.Height*0.05)
+            LayoutGap: =16
+            LayoutGridColumns: =10
+            LayoutGridRows: =8
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width-(Parent.Width*0.05)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - cntHeader_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGridColumnEnd: =-1
+                  LayoutGridColumnStart: =1
+                  LayoutGridRowEnd: =2
+                  LayoutGridRowStart: =1
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - htmlHeaderTitle_1:
+                      Control: HtmlViewer@2.1.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =1
+                        HtmlText: |-
+                          =$"<div style='
+                              position:absolute;
+                              inset:0;
+                              display:flex;
+                              align-items:center;
+                              justify-content:flex-start;
+                              box-sizing:border-box;
+                              padding:0 8px;
+                              font-family: Inter, Open Sans, sans-serif;
+                              line-height:1.1;'>
+                            <span style='font-size:24px; font-weight:bold; color:#0f172a;'>🤖 Copilot Studio&nbsp;</span>
+                            <span style='font-size:14px; color:#64748b; font-weight:normal;'>Transcript Analyzer</span>
+                          </div>"
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =10.5

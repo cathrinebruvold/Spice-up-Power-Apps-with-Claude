@@ -1,0 +1,741 @@
+Screens:
+  ScreenSMS:
+    Properties:
+      Fill: =CustomColors.Background.Default
+      OnVisible: |-
+        =// Fill the working list once, with a Selected flag per contact.
+        If(IsEmpty(colContacts), ClearCollect(colContacts, AddColumns(ContactsSeed, Selected, false)));
+        UpdateContext({locGroup: "All"})
+    Children:
+      - conSRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Fill: =CustomColors.Background.Default
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            DropShadow: =DropShadow.None
+          Children:
+            # ---------- Top bar ----------
+            - conSTop:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =56
+                  Fill: =CustomColors.Brand.Darker
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =12
+                  PaddingLeft: =20
+                  PaddingRight: =20
+                  DropShadow: =DropShadow.None
+                Children:
+                  - conSLogo:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Width: =32
+                        Height: =32
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Fill: =CustomColors.Brand.Accent
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - icoSLogo:
+                            Control: ModernIcon
+                            Properties:
+                              Icon: ="Send"
+                              IconColor: =CustomColors.Neutral.White
+                              Width: =20
+                              Height: =20
+                  - lblSAppName:
+                      Control: Label
+                      Properties:
+                        Text: ="Group SMS"
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =16
+                        Color: =CustomColors.Neutral.White
+                        FillPortions: =0
+                        Width: =110
+                        Height: =32
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                  - lblSTagline:
+                      Control: Label
+                      Properties:
+                        Text: ="Pick people, write once, open in Messages"
+                        Font: =Font.'Segoe UI'
+                        Size: =10
+                        Color: =CustomColors.Brand.Light
+                        FillPortions: =1
+                        Height: =32
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Visible: =conSTop.Width >= 900
+                  - lblSTopSpacer:
+                      Control: Label
+                      Properties:
+                        Text: =""
+                        FillPortions: =1
+                        Height: =32
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Visible: =conSTop.Width < 900
+                  - conSSelChip:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Width: =Len(lblSSelChip.Text) * 6.6 + 30
+                        Height: =28
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Fill: =If(CountRows(Filter(colContacts, Selected)) > 0, CustomColors.Brand.Accent, CustomColors.Brand.Dark)
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - lblSSelChip:
+                            Control: Label
+                            Properties:
+                              Text: =CountRows(Filter(colContacts, Selected)) & " selected"
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =10
+                              Color: =CustomColors.Neutral.White
+                              Align: =Align.Center
+                              FillPortions: =1
+                              Height: =28
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+            # ---------- Body: two columns on wide screens, stacked on narrow ----------
+            - conSBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =1
+                  LayoutMinHeight: =0
+                  Fill: =CustomColors.Background.Default
+                  LayoutDirection: =If(Self.Width >= 900, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =16
+                  PaddingTop: =20
+                  PaddingBottom: =20
+                  PaddingLeft: =20
+                  PaddingRight: =20
+                  DropShadow: =DropShadow.None
+                Children:
+                  # ---------- Contacts card ----------
+                  - conSList:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =3
+                        LayoutMinWidth: =360
+                        LayoutMinHeight: =260
+                        Fill: =CustomColors.Semantic.SurfaceDefault
+                        BorderColor: =CustomColors.Neutral.Slate200
+                        BorderThickness: =1
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =10
+                        PaddingTop: =16
+                        PaddingBottom: =8
+                      Children:
+                        - conSListHead:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =28
+                              LayoutMinHeight: =0
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - lblSListTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: ="Contacts"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Size: =16
+                                    Color: =CustomColors.Neutral.Slate900
+                                    FillPortions: =1
+                                    Height: =28
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                              - lblSShowing:
+                                  Control: Label
+                                  Properties:
+                                    Text: ="Showing " & galSContacts.AllItemsCount & " of " & CountRows(colContacts)
+                                    Font: =Font.'Segoe UI'
+                                    Size: =9
+                                    Color: =CustomColors.Neutral.Slate500
+                                    Align: =Align.Right
+                                    FillPortions: =0
+                                    Width: =140
+                                    Height: =28
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                        # Search and bulk actions.
+                        - conSFilters:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =46
+                              LayoutMinHeight: =0
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutWrap: =false
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =4
+                              PaddingBottom: =4
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - txtSSearch:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    Placeholder: ="Search name or number"
+                                    Type: =TextInputType.Search
+                                    TriggerOutput: =TriggerOutput.Delayed
+                                    Appearance: =Appearance.Outline
+                                    FillPortions: =1
+                                    LayoutMinWidth: =200
+                                    Height: =36
+                              - btnSSelectAll:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Select all"
+                                    Appearance: =ButtonAppearance.Outline
+                                    FillPortions: =0
+                                    Width: =110
+                                    Height: =36
+                                    OnSelect: |-
+                                      =// Tick every contact that is visible with the current filter and search.
+                                      UpdateIf(colContacts, ID in galSContacts.AllItems.ID, {Selected: true})
+                              - btnSClear:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Clear"
+                                    Appearance: =ButtonAppearance.Outline
+                                    FillPortions: =0
+                                    Width: =96
+                                    Height: =36
+                                    OnSelect: |-
+                                      =UpdateIf(colContacts, Selected, {Selected: false})
+                        - conSChips:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =If(Self.Width >= 640, 46, 92)
+                              LayoutMinHeight: =0
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutWrap: =true
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =4
+                              PaddingBottom: =4
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - btnSChipAll:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="All  " & CountRows(colContacts)
+                                    Appearance: =If(locGroup = "All", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    FillPortions: =0
+                                    Width: =Len("All") * 8 + 56
+                                    Height: =34
+                                    OnSelect: |-
+                                      =// Show only this group. Tapping the active chip again shows everyone.
+                                      UpdateContext({locGroup: If(locGroup = "All", "All", "All")})
+                              - btnSChipBoard:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Board  " & CountIf(colContacts, Group = "Board")
+                                    Appearance: =If(locGroup = "Board", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    FillPortions: =0
+                                    Width: =Len("Board") * 8 + 56
+                                    Height: =34
+                                    OnSelect: |-
+                                      =// Show only this group. Tapping the active chip again shows everyone.
+                                      UpdateContext({locGroup: If(locGroup = "Board", "All", "Board")})
+                              - btnSChipVolunteers:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Volunteers  " & CountIf(colContacts, Group = "Volunteers")
+                                    Appearance: =If(locGroup = "Volunteers", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    FillPortions: =0
+                                    Width: =Len("Volunteers") * 8 + 56
+                                    Height: =34
+                                    OnSelect: |-
+                                      =// Show only this group. Tapping the active chip again shows everyone.
+                                      UpdateContext({locGroup: If(locGroup = "Volunteers", "All", "Volunteers")})
+                              - btnSChipCoaches:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Coaches  " & CountIf(colContacts, Group = "Coaches")
+                                    Appearance: =If(locGroup = "Coaches", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    FillPortions: =0
+                                    Width: =Len("Coaches") * 8 + 56
+                                    Height: =34
+                                    OnSelect: |-
+                                      =// Show only this group. Tapping the active chip again shows everyone.
+                                      UpdateContext({locGroup: If(locGroup = "Coaches", "All", "Coaches")})
+                              - btnSChipParents:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: ="Parents  " & CountIf(colContacts, Group = "Parents")
+                                    Appearance: =If(locGroup = "Parents", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    FillPortions: =0
+                                    Width: =Len("Parents") * 8 + 56
+                                    Height: =34
+                                    OnSelect: |-
+                                      =// Show only this group. Tapping the active chip again shows everyone.
+                                      UpdateContext({locGroup: If(locGroup = "Parents", "All", "Parents")})
+                        # Table header: same paddings and column portions as the gallery row.
+                        - conSHeader:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =30
+                              LayoutMinHeight: =0
+                              Fill: =CustomColors.Neutral.Slate50
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =14
+                              PaddingLeft: =24
+                              PaddingRight: =12
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - lblSHCheck:
+                                  Control: Label
+                                  Properties:
+                                    Text: =""
+                                    FillPortions: =0
+                                    Width: =22
+                                    Height: =30
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                              - lblSHName:
+                                  Control: Label
+                                  Properties:
+                                    Text: ="NAME"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Size: =9
+                                    Color: =CustomColors.Neutral.Slate500
+                                    FillPortions: =2
+                                    Height: =30
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                              - lblSHGroup:
+                                  Control: Label
+                                  Properties:
+                                    Text: ="GROUP"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Size: =9
+                                    Color: =CustomColors.Neutral.Slate500
+                                    FillPortions: =0
+                                    Width: =120
+                                    Height: =30
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Visible: =galSContacts.Width >= 560
+                              - lblSHPhone:
+                                  Control: Label
+                                  Properties:
+                                    Text: ="PHONE"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Size: =9
+                                    Color: =CustomColors.Neutral.Slate500
+                                    FillPortions: =1
+                                    Height: =30
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                        - galSContacts:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              Items: |-
+                                =// Group filter + search on name or number.
+                                Filter(
+                                    colContacts,
+                                    (locGroup = "All" || Group = locGroup)
+                                    && (IsBlank(txtSSearch.Text) || txtSSearch.Text in Name || txtSSearch.Text in Phone)
+                                )
+                              TemplateSize: =56
+                              TemplatePadding: =0
+                              FillPortions: =1
+                              LayoutMinHeight: =120
+                              BorderThickness: =0
+                            Children:
+                              - conSRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    X: =0
+                                    Y: =0
+                                    Width: =Parent.TemplateWidth
+                                    Height: =Parent.TemplateHeight - 1
+                                    Fill: =If(ThisItem.Selected, CustomColors.Brand.Tint, CustomColors.Semantic.SurfaceDefault)
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutGap: =14
+                                    PaddingLeft: =24
+                                    PaddingRight: =12
+                                    DropShadow: =DropShadow.None
+                                  Children:
+                                    # Check box: brand fill + white tick when selected.
+                                    - conSCheck:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          Width: =22
+                                          Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Fill: =If(ThisItem.Selected, CustomColors.Brand.Primary, CustomColors.Neutral.White)
+                                          BorderColor: =If(ThisItem.Selected, CustomColors.Brand.Primary, CustomColors.Neutral.Slate300)
+                                          BorderThickness: =2
+                                          RadiusTopLeft: =4
+                                          RadiusTopRight: =4
+                                          RadiusBottomLeft: =4
+                                          RadiusBottomRight: =4
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          DropShadow: =DropShadow.None
+                                        Children:
+                                          - lblSCheck:
+                                              Control: Label
+                                              Properties:
+                                                Text: =If(ThisItem.Selected, "✓", "")
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                Size: =10
+                                                Color: =CustomColors.Neutral.White
+                                                Align: =Align.Center
+                                                FillPortions: =1
+                                                Height: =18
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                    - lblSName:
+                                        Control: Label
+                                        Properties:
+                                          Text: =ThisItem.Name
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =If(ThisItem.Selected, FontWeight.Semibold, FontWeight.Normal)
+                                          Size: =11
+                                          Color: =CustomColors.Neutral.Slate900
+                                          FillPortions: =2
+                                          Height: =40
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                    - conSGroupCell:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          Width: =120
+                                          Height: =40
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          Visible: =galSContacts.Width >= 560
+                                          DropShadow: =DropShadow.None
+                                        Children:
+                                          - conSPill:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =0
+                                                Width: =Min(Len(ThisItem.Group) * 6.5 + 26, Parent.Width - 4)
+                                                Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Fill: =Coalesce(LookUp(GroupStyle, grp = ThisItem.Group).background, CustomColors.Neutral.Slate100)
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                                PaddingLeft: =10
+                                                PaddingRight: =10
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                DropShadow: =DropShadow.None
+                                              Children:
+                                                - lblSPill:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: =ThisItem.Group
+                                                      Font: =Font.'Segoe UI'
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Size: =9
+                                                      Color: =Coalesce(LookUp(GroupStyle, grp = ThisItem.Group).text, CustomColors.Neutral.Slate700)
+                                                      Align: =Align.Center
+                                                      FillPortions: =1
+                                                      Height: =24
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                    - lblSPhone:
+                                        Control: Label
+                                        Properties:
+                                          Text: =ThisItem.Phone
+                                          Font: =Font.'Segoe UI'
+                                          Size: =10
+                                          Color: =CustomColors.Neutral.Slate600
+                                          FillPortions: =1
+                                          Height: =40
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                              - recSDivider:
+                                  Control: Rectangle
+                                  Properties:
+                                    X: =0
+                                    Y: =Parent.TemplateHeight - 1
+                                    Width: =Parent.TemplateWidth
+                                    Height: =1
+                                    Fill: =CustomColors.Neutral.Slate200
+                              # Invisible full-row button on top: tap anywhere on the row to tick/untick.
+                              - btnSRow:
+                                  Control: ModernButton
+                                  Properties:
+                                    X: =0
+                                    Y: =0
+                                    Width: =Parent.TemplateWidth
+                                    Height: =Parent.TemplateHeight - 1
+                                    Text: =""
+                                    Appearance: =ButtonAppearance.Transparent
+                                    AccessibleLabel: =If(ThisItem.Selected, "Unselect ", "Select ") & ThisItem.Name
+                                    OnSelect: |-
+                                      =Patch(colContacts, ThisItem, {Selected: !ThisItem.Selected})
+                        - lblSEmpty:
+                            Control: Label
+                            Properties:
+                              Text: ="No contacts match. Tap to clear the search and filter."
+                              Font: =Font.'Segoe UI'
+                              Italic: =true
+                              Size: =10
+                              Color: =CustomColors.Neutral.Slate500
+                              Align: =Align.Center
+                              FillPortions: =0
+                              Height: =80
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Visible: =galSContacts.AllItemsCount = 0
+                              OnSelect: |-
+                                =Reset(txtSSearch); UpdateContext({locGroup: "All"})
+                  # ---------- Message card ----------
+                  - conSCompose:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =2
+                        LayoutMinWidth: =300
+                        LayoutMaxWidth: =If(conSBody.Width >= 900, 440, 100000)
+                        LayoutMinHeight: =300
+                        Fill: =CustomColors.Semantic.SurfaceDefault
+                        BorderColor: =CustomColors.Neutral.Slate200
+                        BorderThickness: =1
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =8
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                      Children:
+                        - lblSComposeTitle:
+                            Control: Label
+                            Properties:
+                              Text: ="Message"
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Color: =CustomColors.Neutral.Slate900
+                              FillPortions: =0
+                              Height: =28
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                        - lblSToLabel:
+                            Control: Label
+                            Properties:
+                              Text: ="RECIPIENTS"
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =9
+                              Color: =CustomColors.Neutral.Slate500
+                              FillPortions: =0
+                              Height: =20
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                        - lblSRecipients:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                =With(
+                                    { sel: Filter(colContacts, Selected) },
+                                    If(
+                                        IsEmpty(sel),
+                                        "No one selected yet. Tap contacts in the list.",
+                                        Concat(FirstN(sel, 6), Name, ", ") & If(CountRows(sel) > 6, " and " & (CountRows(sel) - 6) & " more", "")
+                                    )
+                                )
+                              Font: =Font.'Segoe UI'
+                              Size: =10
+                              Color: =If(CountRows(Filter(colContacts, Selected)) = 0, CustomColors.Neutral.Slate500, CustomColors.Neutral.Slate700)
+                              VerticalAlign: =VerticalAlign.Top
+                              FillPortions: =0
+                              Height: =52
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                        - lblSMsgLabel:
+                            Control: Label
+                            Properties:
+                              Text: ="MESSAGE"
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =9
+                              Color: =CustomColors.Neutral.Slate500
+                              FillPortions: =0
+                              Height: =20
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                        - txtSMessage:
+                            Control: ModernTextInput
+                            Properties:
+                              Placeholder: ="Write your message"
+                              Type: =TextInputType.Multiline
+                              Appearance: =Appearance.Outline
+                              FillPortions: =1
+                              LayoutMinHeight: =100
+                        - lblSChars:
+                            Control: Label
+                            Properties:
+                              Text: =Len(txtSMessage.Text) & " characters · " & RoundUp(Len(txtSMessage.Text) / 160, 0) & " SMS part(s)"
+                              Font: =Font.'Segoe UI'
+                              Size: =9
+                              Color: =CustomColors.Neutral.Slate500
+                              Align: =Align.Right
+                              FillPortions: =0
+                              Height: =20
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                        # Info banner: the app only prepares the message.
+                        - conSInfo:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =52
+                              LayoutMinHeight: =0
+                              Fill: =CustomColors.Global.Information.Soft
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - icoSInfo:
+                                  Control: ModernIcon
+                                  Properties:
+                                    Icon: ="Info"
+                                    IconColor: =CustomColors.Global.Information.Dark
+                                    FillPortions: =0
+                                    Width: =20
+                                    Height: =20
+                              - lblSInfo:
+                                  Control: Label
+                                  Properties:
+                                    Text: ="Opens the phone's Messages app with everyone added. You press Send there."
+                                    Font: =Font.'Segoe UI'
+                                    Size: =9
+                                    Color: =CustomColors.Global.Information.Dark
+                                    FillPortions: =1
+                                    Height: =44
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                        - lblSHint:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                =If(
+                                    CountRows(Filter(colContacts, Selected)) = 0, "Select at least one contact.",
+                                    IsBlank(Trim(txtSMessage.Text)), "Write a message to continue.",
+                                    ""
+                                )
+                              Font: =Font.'Segoe UI'
+                              Size: =9
+                              Color: =CustomColors.Global.Warning.Dark
+                              FillPortions: =0
+                              Height: =20
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                        - btnSSend:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Open in Messages (" & CountRows(Filter(colContacts, Selected)) & ")"
+                              FillPortions: =0
+                              Height: =44
+                              DisplayMode: |-
+                                =If(
+                                    CountRows(Filter(colContacts, Selected)) > 0 && !IsBlank(Trim(txtSMessage.Text)),
+                                    DisplayMode.Edit,
+                                    DisplayMode.Disabled
+                                )
+                              OnSelect: |-
+                                =// Clean numbers, join with commas, open the phone's SMS app with the text filled in.
+                                Launch(
+                                    SmsLink(
+                                        Concat(Filter(colContacts, Selected), CleanPhone(Phone), ","),
+                                        txtSMessage.Text
+                                    )
+                                )

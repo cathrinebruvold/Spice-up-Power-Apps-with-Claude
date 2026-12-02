@@ -1,0 +1,4 @@
+App:
+  Properties:
+    Formulas: =Brand = RGBA(31,95,173,1);
+    StartScreen: =ScreenTemplate
